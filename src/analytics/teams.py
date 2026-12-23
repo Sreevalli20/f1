@@ -1,11 +1,11 @@
 """Team/constructor analytics (SQL-backed)."""
-import streamlit as st
+from functools import lru_cache
 
 from src.analytics import drivers as drv
 from src.database import repository as repo
 
 
-@st.cache_data(show_spinner=False)
+@lru_cache(maxsize=128)
 def team_season_summary(year: int = 2025):
     """Aggregate driver_season_summary to constructor level."""
     df = drv.drivers_by_team(year)
@@ -34,12 +34,12 @@ def team_season_summary(year: int = 2025):
     return grouped.sort_values("points", ascending=False)
 
 
-@st.cache_data(show_spinner=False)
+@lru_cache(maxsize=128)
 def team_pit_rankings(year: int = 2025):
     return repo.query("team_pit_rankings", {"year": year})
 
 
-@st.cache_data(show_spinner=False)
+@lru_cache(maxsize=128)
 def team_driver_detail(year: int, team_name: str):
     return drv.drivers_by_team(year)
     # filtered in page

@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: f1-pit-wall
+    runtime: docker
+    plan: free
+    branch: main
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHONUNBUFFERED
+        value: "true"
+      - key: F1_DB_PATH
+        value: /app/database/f1_analytics.db
+      - key: LOG_LEVEL
+        value: INFO

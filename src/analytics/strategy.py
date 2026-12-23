@@ -1,56 +1,56 @@
 """Pit-stop and tyre strategy analytics (SQL-backed)."""
-import streamlit as st
+from functools import lru_cache
 
 from src.database import repository as repo
 
 
-@st.cache_data(show_spinner=False)
+@lru_cache(maxsize=256)
 def pit_summary_by_session(year: int = 2025):
     return repo.query("pit_summary_by_session", {"year": year})
 
 
-@st.cache_data(show_spinner=False)
+@lru_cache(maxsize=256)
 def fastest_pit_stops(year: int = 2025, limit: int = 20):
     return repo.query("fastest_pit_stops", {"year": year, "limit": limit})
 
 
-@st.cache_data(show_spinner=False)
+@lru_cache(maxsize=256)
 def pit_stops_by_driver(year: int, session_key: int):
     return repo.query("pit_stops_by_driver",
                       {"year": year, "session_key": session_key})
 
 
-@st.cache_data(show_spinner=False)
+@lru_cache(maxsize=256)
 def tyre_compound_usage(year: int = 2025):
     return repo.query("tyre_compound_usage", {"year": year})
 
 
-@st.cache_data(show_spinner=False)
+@lru_cache(maxsize=256)
 def stint_lengths(year: int = 2025, limit: int = 25):
     return repo.query("stint_lengths", {"year": year, "limit": limit})
 
 
-@st.cache_data(show_spinner=False)
+@lru_cache(maxsize=256)
 def strategy_per_driver(year: int = 2025):
     return repo.query("strategy_per_driver", {"year": year})
 
 
-@st.cache_data(show_spinner=False)
+@lru_cache(maxsize=256)
 def avg_position_by_strategy(year: int = 2025):
     return repo.query("avg_position_by_strategy", {"year": year})
 
 
-@st.cache_data(show_spinner=False)
+@lru_cache(maxsize=256)
 def strategy_by_race(session_key: int):
     return repo.query("strategy_by_race", {"session_key": session_key})
 
 
-@st.cache_data(show_spinner=False)
+@lru_cache(maxsize=256)
 def winning_start_tyres(year: int = 2025):
     return repo.query("winning_start_tyres", {"year": year})
 
 
-@st.cache_data(show_spinner=False)
+@lru_cache(maxsize=256)
 def race_stints(year: int, session_key: int):
     """All stints for one race, joined with driver/team names."""
     return repo.raw(
@@ -68,7 +68,7 @@ def race_stints(year: int, session_key: int):
         (session_key,))
 
 
-@st.cache_data(show_spinner=False)
+@lru_cache(maxsize=256)
 def race_pit_stops(year: int, session_key: int):
     return repo.raw(
         "SELECT p.driver_number, p.lap_number, p.pit_date, p.lane_duration, "
@@ -84,7 +84,7 @@ def race_pit_stops(year: int, session_key: int):
         (session_key,))
 
 
-@st.cache_data(show_spinner=False)
+@lru_cache(maxsize=256)
 def race_results_detail(session_key: int):
     return repo.raw(
         "SELECT rr.position, rr.driver_number, rr.number_of_laps, rr.points, "

@@ -1,35 +1,35 @@
 """Weather analytics (SQL-backed)."""
-import streamlit as st
+from functools import lru_cache
 
 from src.database import repository as repo
 
 
-@st.cache_data(show_spinner=False)
+@lru_cache(maxsize=128)
 def weather_summary_by_race(year: int = 2025):
     return repo.query("weather_summary_by_race", {"year": year})
 
 
-@st.cache_data(show_spinner=False)
+@lru_cache(maxsize=128)
 def rainy_vs_dry_pit_stops(year: int = 2025):
     return repo.query("rainy_vs_dry_pit_stops", {"year": year})
 
 
-@st.cache_data(show_spinner=False)
+@lru_cache(maxsize=128)
 def track_temp_bands(year: int = 2025):
     return repo.query("track_temp_bands", {"year": year})
 
 
-@st.cache_data(show_spinner=False)
+@lru_cache(maxsize=128)
 def weather_pit_correlation(year: int = 2025):
     return repo.query("weather_pit_correlation", {"year": year})
 
 
-@st.cache_data(show_spinner=False)
+@lru_cache(maxsize=128)
 def weather_coverage(year: int = 2025):
     return repo.query("weather_coverage", {"year": year})
 
 
-@st.cache_data(show_spinner=False)
+@lru_cache(maxsize=128)
 def race_weather_samples(session_key: int):
     return repo.raw(
         "SELECT sample_date, air_temperature, track_temperature, humidity, "

@@ -1,40 +1,40 @@
 """Season-level analytics (all SQL-backed)."""
-import streamlit as st
+from functools import lru_cache
 
 from src.database import repository as repo
 
 
-@st.cache_data(show_spinner=False)
+@lru_cache(maxsize=128)
 def race_calendar(year: int = 2025):
     return repo.query("race_calendar", {"year": year})
 
 
-@st.cache_data(show_spinner=False)
+@lru_cache(maxsize=128)
 def session_type_summary(year: int = 2025):
     return repo.query("session_type_summary", {"year": year})
 
 
-@st.cache_data(show_spinner=False)
+@lru_cache(maxsize=128)
 def meetings_list(year: int = 2025):
     return repo.query("meetings_list", {"year": year})
 
 
-@st.cache_data(show_spinner=False)
+@lru_cache(maxsize=128)
 def race_sessions_with_results(year: int = 2025):
     return repo.query("race_sessions_with_results", {"year": year})
 
 
-@st.cache_data(show_spinner=False)
+@lru_cache(maxsize=128)
 def circuit_race_counts(year: int = 2025):
     return repo.query("circuit_race_counts", {"year": year})
 
 
-@st.cache_data(show_spinner=False)
+@lru_cache(maxsize=128)
 def season_bounds(year: int = 2025):
     return repo.query("season_bounds", {"year": year}).iloc[0].to_dict()
 
 
-@st.cache_data(show_spinner=False)
+@lru_cache(maxsize=128)
 def season_kpis(year: int = 2025) -> dict:
     cal = race_calendar(year)
     drivers = repo.query("driver_season_summary", {"year": year})
