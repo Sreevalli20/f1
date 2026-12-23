@@ -1,8 +1,6 @@
-import createPlotlyComponent from 'react-plotly.js/factory'
 import Plotly from 'plotly.js-basic-dist-min'
+import { useEffect, useRef } from 'react'
 import { cx } from '../lib/utils'
-
-const Plot = createPlotlyComponent(Plotly)
 
 const baseLayout = {
   paper_bgcolor: 'rgba(0,0,0,0)',
@@ -30,15 +28,27 @@ export default function Chart({
   height?: number
   className?: string
 }) {
-  return (
-    <div className={cx('min-h-[240px] w-full', className)}>
-      <Plot
-        data={data}
-        layout={chartLayout(layout)}
-        config={{ responsive: true, displayModeBar: false, displaylogo: false }}
-        useResizeHandler
-        style={{ width: '100%', height }}
-      />
-    </div>
-  )
+  const ref = useRef<HTMLDivElement>(null)
+  const plotted = useRef(false)
+
+  useEffect(() => {
+    const element = ref.current
+    if (!element) return
+    const config = { responsive: true, displayModeBar: false, displaylogo: false }
+    if (plotted.current) {
+      Plotly.react(element, data, chartLayout(layout), config)
+    } else {
+      Plotly.newPlot(element, data, chartLayout(layout), config)
+      plotted.current = true
+    }
+  }, [data, layout, height])
+
+  useEffect(() => {
+    const element = ref.current
+    return () => {
+      if (element && plotted.current) Plotly.purge(element)
+    }
+  }, [])
+
+  return <div ref={ref} className={cx('min-h-[240px] w-full', className)} style={{ height }} />
 }
